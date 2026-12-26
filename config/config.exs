@@ -7,6 +7,19 @@
 # General application configuration
 import Config
 
+config :oms, :scopes,
+  user: [
+    default: true,
+    module: OMS.Accounts.Scope,
+    assign_key: :current_scope,
+    access_path: [:user, :id],
+    schema_key: :user_id,
+    schema_type: :id,
+    schema_table: :users,
+    test_data_fixture: OMS.AccountsFixtures,
+    test_setup_helper: :register_and_log_in_user
+  ]
+
 config :oms,
   namespace: OMS,
   ecto_repos: [OMS.Repo],
