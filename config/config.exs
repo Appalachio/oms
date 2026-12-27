@@ -83,3 +83,8 @@ config :phoenix, :json_library, Jason
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"
+
+# For Markdown parsing with mdex, use the native Rust parser with NIFs
+config :mdex, parser: MDExNative
+# Download precompiled NIF artifacts from Cloudflare instead of the default Github
+config :mdex_native, artifact_source: :cloudflare

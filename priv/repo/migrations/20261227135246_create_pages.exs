@@ -7,7 +7,7 @@ defmodule OMS.Repo.Migrations.CreatePages do
       add :subtitle, :text
       add :raw_body, :text, null: false
       add :body, :text, null: false
-      add :number_of_times_loaded, :integer, null: false, default: 0
+      add :number_of_times_loaded, :integer, null: false
 
       add :user_id, references(:users, on_delete: :delete_all)
 
