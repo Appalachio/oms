@@ -1,0 +1,28 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <.header>
+    Listing Pages
+    <:actions>
+      <.button href={~p"/pages/new"}>
+        <.icon name="hero-plus" /> New Page
+      </.button>
+    </:actions>
+  </.header>
+
+  <.table id="pages" rows={@pages} row_click={&JS.navigate(~p"/pages/#{&1}")}>
+    <:col :let={page} label="Title">{page.title}</:col>
+    <:col :let={page} label="Subtitle">{page.subtitle}</:col>
+    <:col :let={page} label="Number of times loaded">{page.number_of_times_loaded}</:col>
+    <:col :let={page} label="Published at">{page.published_at}</:col>
+    <:action :let={page}>
+      <div class="sr-only">
+        <.link navigate={~p"/pages/#{page}"}>Show</.link>
+      </div>
+      <.link navigate={~p"/pages/#{page}/edit"}>Edit</.link>
+    </:action>
+    <:action :let={page}>
+      <.link href={~p"/pages/#{page}"} method="delete" data-confirm="Are you sure?">
+        Delete
+      </.link>
+    </:action>
+  </.table>
+</Layouts.app>

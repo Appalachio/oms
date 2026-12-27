@@ -1,0 +1,23 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <.header>
+    Page {@page.id}
+    <:subtitle>This is a page record from your database.</:subtitle>
+    <:actions>
+      <.button navigate={~p"/pages"}>
+        <.icon name="hero-arrow-left" />
+      </.button>
+      <.button variant="primary" navigate={~p"/pages/#{@page}/edit?return_to=show"}>
+        <.icon name="hero-pencil-square" /> Edit page
+      </.button>
+    </:actions>
+  </.header>
+
+  <.list>
+    <:item title="Title">{@page.title}</:item>
+    <:item title="Subtitle">{@page.subtitle}</:item>
+    <:item title="Raw body">{@page.raw_body}</:item>
+    <:item title="Body">{@page.body}</:item>
+    <:item title="Number of times loaded">{@page.number_of_times_loaded}</:item>
+    <:item title="Published at">{@page.published_at}</:item>
+  </.list>
+</Layouts.app>

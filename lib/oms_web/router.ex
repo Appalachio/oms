@@ -20,7 +20,7 @@ defmodule OMSWeb.Router do
   scope "/", OMSWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    get "/", PageController, :index
   end
 
   # Other scopes may use custom stacks.
@@ -57,6 +57,8 @@ defmodule OMSWeb.Router do
     end
 
     post "/users/update-password", UserSessionController, :update_password
+
+    resources "/pages", PageController, except: [:show, :index]
   end
 
   scope "/", OMSWeb do
@@ -71,5 +73,7 @@ defmodule OMSWeb.Router do
 
     post "/users/log-in", UserSessionController, :create
     delete "/users/log-out", UserSessionController, :delete
+
+    resources "/pages", PageController, only: [:show, :index]
   end
 end

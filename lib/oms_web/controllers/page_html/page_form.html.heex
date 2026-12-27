@@ -1,0 +1,10 @@
+<.form :let={f} for={@changeset} action={@action}>
+  <.input field={f[:title]} type="textarea" label="Title" />
+  <.input field={f[:subtitle]} type="textarea" label="Subtitle" />
+  <.input field={f[:raw_body]} type="textarea" label="Page body" />
+  <.input field={f[:published_at]} type="datetime-local" label="Published at" />
+  <footer>
+    <.button variant="primary">Save Page</.button>
+    <.button :if={@return_to} href={@return_to}>Cancel</.button>
+  </footer>
+</.form>

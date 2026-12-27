@@ -1,0 +1,8 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <.header>
+    Edit Page {@page.id}
+    <:subtitle>Use this form to manage page records in your database.</:subtitle>
+  </.header>
+
+  <.page_form changeset={@changeset} action={~p"/pages/#{@page}"} return_to={~p"/pages"} />
+</Layouts.app>
